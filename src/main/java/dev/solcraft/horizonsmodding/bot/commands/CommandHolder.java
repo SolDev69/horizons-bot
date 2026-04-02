@@ -1,10 +1,9 @@
 package dev.solcraft.horizonsmodding.bot.commands;
 
-import dev.solcraft.horizonsmodding.bot.Main;
+import dev.solcraft.horizonsmodding.bot.commands.commands.*;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.interactions.InteractionContextType;
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions;
-import net.dv8tion.jda.api.interactions.commands.OptionMapping;
 import net.dv8tion.jda.api.interactions.commands.OptionType;
 import net.dv8tion.jda.api.interactions.commands.build.SlashCommandData;
 
@@ -19,21 +18,18 @@ import static net.dv8tion.jda.api.interactions.commands.build.Commands.slash;
  * @author SolDev
  */
 public class CommandHolder {
+
     /** Say command */
-    public static final SlashCommandData SAY_COMMAND = slash("say", "Makes the bot say what you tell it to")
-            .addOption(OptionType.STRING, "content", "What the bot should say", true);
+    public static final SayCommand SAY_COMMAND = new SayCommand();
     /** Leave command */
-    public static final SlashCommandData LEAVE_COMMAND = slash("leave", "Makes the bot leave the server")
-            .setContexts(InteractionContextType.GUILD) // this doesn't make sense in DMs
-            .setDefaultPermissions(DefaultMemberPermissions.DISABLED);
+    public static final LeaveCommand LEAVE_COMMAND = new LeaveCommand();
     /** Stop command */
-    public static final SlashCommandData STOP_COMMAND = slash("stop", "Shuts the bot down")
-            .setDefaultPermissions(DefaultMemberPermissions.DISABLED);
+    public static final StopCommand STOP_COMMAND = new StopCommand();
     /** Uptime command */
-    public static final SlashCommandData UPTIME_COMMAND = slash("uptime", "View bot uptime in ms");
+    public static final UptimeCommand UPTIME_COMMAND = new UptimeCommand();
 
     /** HashMap of all commands */
-    public static final HashMap<SlashCommandData, Consumer<SlashCommandInteractionEvent>> ALL_COMMANDS = new HashMap<>();
+    public static final HashMap<String, Command> ALL_COMMANDS = new HashMap<>();
 
 
     static {
@@ -45,25 +41,10 @@ public class CommandHolder {
      */
     public static void initializeCommands() {
         if (ALL_COMMANDS.isEmpty()) {
-            ALL_COMMANDS.put(SAY_COMMAND, event -> {
-                String content = event.getOption("content", OptionMapping::getAsString);
-                event.reply(content).queue();
-            });
-            ALL_COMMANDS.put(LEAVE_COMMAND, event -> {
-                event.reply("Nice try I will not be leaving this server")
-                        .setEphemeral(true) // this message is only visible to the command user
-//                        .flatMap(m -> event.getGuild().leave()) // append a follow-up action using flatMap
-                        .queue(); // enqueue both actions to run in sequence (send message -> leave guild)
-            });
-            ALL_COMMANDS.put(STOP_COMMAND, event -> {
-                event.reply("Stopping the bot...").queue(success -> {
-                    System.exit(0);
-                });
-            });
-            ALL_COMMANDS.put(UPTIME_COMMAND, event -> {
-                long uptime_milis = Main.getUpTime();
-                event.reply("Uptime = " + uptime_milis + "ms.").queue();
-            });
+            ALL_COMMANDS.put(SAY_COMMAND.getData().getName(), SAY_COMMAND);
+            ALL_COMMANDS.put(LEAVE_COMMAND.getData().getName(), LEAVE_COMMAND);
+            ALL_COMMANDS.put(STOP_COMMAND.getData().getName(), STOP_COMMAND);
+            ALL_COMMANDS.put(UPTIME_COMMAND.getData().getName(), UPTIME_COMMAND);
         } else {
             throw new RuntimeException("CommandHolder already initialized!");
         }
@@ -72,16 +53,10 @@ public class CommandHolder {
     /**
      * Gets a command Consumer object for passed in command name
      * @param commandName name of command
-     * @return consumer to run
+     * @return command to run
      */
-    public static Consumer<SlashCommandInteractionEvent> getFor(String commandName) {
-        HashMap<String, SlashCommandData> map = new HashMap<>();
-        var keys = ALL_COMMANDS.keySet();
-        for (var key : keys) {
-            map.put(key.getName(), key);
-        }
-        var result = ALL_COMMANDS.get(map.get(commandName.toLowerCase()));
-        return Objects.requireNonNullElseGet(result, () -> slashCommandInteractionEvent -> {});
+    public static Command getFor(String commandName) {
+        return ALL_COMMANDS.getOrDefault(commandName, new UnknownCommand(commandName));
     }
 
 }

@@ -81,8 +81,11 @@ public class Main {
 
         CommandListUpdateAction commands = jda.updateCommands();
 
-        // Add all your commands on this action instance
-        var unused = commands.addCommands(CommandHolder.ALL_COMMANDS.keySet());
+        var keySet = CommandHolder.ALL_COMMANDS.keySet();
+        for (var key : keySet) {
+            var result = CommandHolder.ALL_COMMANDS.get(key);
+            commands.addCommands(result.getData());
+        }
 
         // Then finally send your commands to discord using the API
         commands.queue();
