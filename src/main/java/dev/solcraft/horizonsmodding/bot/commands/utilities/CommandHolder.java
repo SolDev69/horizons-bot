@@ -1,17 +1,8 @@
-package dev.solcraft.horizonsmodding.bot.commands;
+package dev.solcraft.horizonsmodding.bot.commands.utilities;
 
 import dev.solcraft.horizonsmodding.bot.commands.commands.*;
-import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
-import net.dv8tion.jda.api.interactions.InteractionContextType;
-import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions;
-import net.dv8tion.jda.api.interactions.commands.OptionType;
-import net.dv8tion.jda.api.interactions.commands.build.SlashCommandData;
 
 import java.util.HashMap;
-import java.util.Objects;
-import java.util.function.Consumer;
-
-import static net.dv8tion.jda.api.interactions.commands.build.Commands.slash;
 
 /**
  * Command handler class.
@@ -27,6 +18,12 @@ public class CommandHolder {
     public static final StopCommand STOP_COMMAND = new StopCommand();
     /** Uptime command */
     public static final UptimeCommand UPTIME_COMMAND = new UptimeCommand();
+
+    /** Ping command */
+    public static final PingCommand PING_COMMAND = new PingCommand();
+
+    /** Info command */
+    public static final InfoCommand INFO_COMMAND = new InfoCommand();
 
     /** HashMap of all commands */
     public static final HashMap<String, Command> ALL_COMMANDS = new HashMap<>();
@@ -45,6 +42,8 @@ public class CommandHolder {
             ALL_COMMANDS.put(LEAVE_COMMAND.getData().getName(), LEAVE_COMMAND);
             ALL_COMMANDS.put(STOP_COMMAND.getData().getName(), STOP_COMMAND);
             ALL_COMMANDS.put(UPTIME_COMMAND.getData().getName(), UPTIME_COMMAND);
+            ALL_COMMANDS.put(PING_COMMAND.getData().getName(), PING_COMMAND);
+            ALL_COMMANDS.put(INFO_COMMAND.getData().getName(), INFO_COMMAND);
         } else {
             throw new RuntimeException("CommandHolder already initialized!");
         }

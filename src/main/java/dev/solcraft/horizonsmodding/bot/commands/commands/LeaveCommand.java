@@ -1,6 +1,6 @@
 package dev.solcraft.horizonsmodding.bot.commands.commands;
 
-import dev.solcraft.horizonsmodding.bot.commands.Command;
+import dev.solcraft.horizonsmodding.bot.commands.utilities.Command;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.interactions.InteractionContextType;
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions;

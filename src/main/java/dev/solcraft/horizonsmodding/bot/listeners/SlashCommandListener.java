@@ -1,6 +1,6 @@
 package dev.solcraft.horizonsmodding.bot.listeners;
 
-import dev.solcraft.horizonsmodding.bot.commands.CommandHolder;
+import dev.solcraft.horizonsmodding.bot.commands.utilities.CommandHolder;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 
@@ -12,6 +12,6 @@ public class SlashCommandListener extends ListenerAdapter {
      */
     @Override
     public void onSlashCommandInteraction(SlashCommandInteractionEvent event) {
-        CommandHolder.getFor(event.getName()).accept(event);
+        CommandHolder.getFor(event.getName()).execute(event);
     }
 }

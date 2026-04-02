@@ -1,6 +1,7 @@
 package dev.solcraft.horizonsmodding.bot.commands.commands;
 
-import dev.solcraft.horizonsmodding.bot.commands.Command;
+import dev.solcraft.horizonsmodding.bot.commands.utilities.Command;
+import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions;
 
@@ -14,6 +15,6 @@ public class StopCommand extends Command {
 
     @Override
     public void execute(SlashCommandInteractionEvent event) {
-        event.reply("Stopping the bot...").queue(success -> System.exit(0));
+        event.reply("Stopping the bot...").queue(success -> System.exit(JDA.Status.SHUTTING_DOWN.ordinal()));
     }
 }

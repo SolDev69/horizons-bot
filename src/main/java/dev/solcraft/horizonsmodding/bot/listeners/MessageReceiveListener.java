@@ -4,7 +4,7 @@ import net.dv8tion.jda.api.events.message.MessageReceivedEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 
 /**
- * This class does nothing. Idk how to use it I got it from docs.
+ * This class does nothing. IDK how to use it I got it from docs.
  */
 public class MessageReceiveListener extends ListenerAdapter {
     @Override
