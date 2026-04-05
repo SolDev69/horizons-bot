@@ -5,10 +5,21 @@ import dev.solcraft.horizonsmodding.bot.listeners.SlashCommandListener;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.OnlineStatus;
+import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Activity;
+import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions;
 import net.dv8tion.jda.api.requests.restaction.CommandListUpdateAction;
+import org.apache.commons.collections4.iterators.ArrayListIterator;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Application {
+
+    public static class Permissions {
+        public static final DefaultMemberPermissions ADMIN_ONLY = DefaultMemberPermissions.enabledFor(Permission.ADMINISTRATOR);
+    }
 
     /**
      * Get bot uptime
@@ -32,8 +43,11 @@ public class Application {
      * Called once.
      */
     public Application(String[] args) throws InterruptedException {
+        String arg = "";
+        if (args.length > 0)
+            arg = args[0];
         this.startTime = System.currentTimeMillis();
-        this.debug = args[0].equalsIgnoreCase("true") || args[0].equalsIgnoreCase("debug");
+        this.debug = arg.equalsIgnoreCase("true") || arg.equalsIgnoreCase("debug");
         this.jda = JDABuilder.createDefault(getToken()) // enable all default intents
                 .addEventListeners(new SlashCommandListener())
                 .setStatus(debug ? OnlineStatus.DO_NOT_DISTURB : OnlineStatus.ONLINE)
@@ -79,14 +93,15 @@ public class Application {
     }
 
     public void run() {
+        CommandListUpdateAction commands = getCommands();
         // Register your commands to make them visible globally on Discord:
-        var keySet = CommandHolder.ALL_COMMANDS.keySet();
-        for (var key : keySet) {
-            var result = CommandHolder.ALL_COMMANDS.get(key);
-            getCommands().addCommands(result.getData());
-        }
+        //        for (var key : keySet) {
+//            var result = CommandHolder.ALL_COMMANDS.get(key);
+//            getCommands().addCommands(result.getData());
+//        }
 
+        CommandHolder.ALL_COMMANDS.values().forEach(command -> commands.addCommands(command.getData()));
         // Then finally send your commands to discord using the API
-        getCommands().queue();
+        commands.queue();
     }
 }

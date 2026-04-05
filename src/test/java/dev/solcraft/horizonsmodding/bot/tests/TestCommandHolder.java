@@ -18,6 +18,7 @@ public class TestCommandHolder {
         assertThrows(IllegalArgumentException.class, () -> CommandHolder.getFor("").execute(null));
         assertThrows(IllegalArgumentException.class, () -> CommandHolder.getFor(" ").execute(null));
         assertThrows(NullPointerException.class, () -> CommandHolder.getFor("foo").execute(null));
+
     }
 
     @Test

@@ -19,8 +19,8 @@ public class InfoCommand extends Command {
 
     public String getInfo() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Horizons Modding Bot");
-        sb.append("Uptime:").append(Date.from(Instant.ofEpochMilli(Application.getUpTime())));
+        sb.append("Horizons Modding Bot\n");
+        sb.append("Uptime: ").append(Application.getUpTime()).append("ms.\n");
         return sb.toString();
     }
 
