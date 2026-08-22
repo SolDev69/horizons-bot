@@ -9,7 +9,7 @@ import static net.dv8tion.jda.api.interactions.commands.build.Commands.slash;
 
 public class UptimeCommand extends Command {
     public UptimeCommand() {
-        super(slash("uptime", "View bot uptime in ms"));
+        super("uptime", "View bot uptime in ms");
     }
 
     public static String getUptime() {

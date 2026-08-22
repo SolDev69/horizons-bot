@@ -14,9 +14,9 @@ import static net.dv8tion.jda.api.interactions.commands.build.Commands.slash;
 
 public class InfoCommand extends Command {
     public InfoCommand() {
-        super(slash("info", "Returns bot info"));
+        super("info", "Returns bot info");
     }
-    Application thisApplication = Main.getApplication();
+    private final Application thisApplication = Main.getApplication();
     public String getInfo() {
         StringBuilder sb = new StringBuilder();
         sb.append("Horizons Modding Bot v").append(Application.VERSION);

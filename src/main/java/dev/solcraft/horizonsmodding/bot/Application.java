@@ -8,6 +8,7 @@ import net.dv8tion.jda.api.OnlineStatus;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Activity;
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions;
+import net.dv8tion.jda.api.requests.GatewayIntent;
 import net.dv8tion.jda.api.requests.restaction.CommandListUpdateAction;
 
 public class Application {
@@ -18,7 +19,7 @@ public class Application {
         return running;
     }
 
-    public static final String VERSION = "1.1";
+    public static final String VERSION = "1.2-beta.1";
 
     @Override
     public String toString() {
@@ -58,6 +59,7 @@ public class Application {
         this.debug = arg.equalsIgnoreCase("true") || arg.equalsIgnoreCase("debug");
         this.jda = JDABuilder.createDefault(getToken()) // enable all default intents
                 .addEventListeners(new SlashCommandListener())
+                .enableIntents(GatewayIntent.GUILD_MEMBERS)
                 .setStatus(debug ? OnlineStatus.DO_NOT_DISTURB : OnlineStatus.ONLINE)
                 .setActivity(debug ? Activity.customStatus("IN DEMO MODE") : null)
                 .build();

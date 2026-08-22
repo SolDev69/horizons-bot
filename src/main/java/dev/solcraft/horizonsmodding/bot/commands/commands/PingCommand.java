@@ -7,7 +7,7 @@ import static net.dv8tion.jda.api.interactions.commands.build.Commands.slash;
 
 public class PingCommand extends Command {
     public PingCommand() {
-        super(slash("ping", "Pings the bot"));
+        super("ping", "Pings the bot");
     }
 
     public String pingBot(long current) {

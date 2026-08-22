@@ -31,9 +31,18 @@ public class CommandHolder {
     /** Avatar get command */
     public static final AvatarGetCommand AVATAR_GET_COMMAND = new AvatarGetCommand();
 
-
+    /** Barusu command */
     public static final BarusuCommand BARUSU_COMMAND = new BarusuCommand();
+
+    /** Frgun command */
     public static final FrgunCommand FRGUN_COMMAND = new FrgunCommand();
+
+
+    /** Version command */
+    public static final VersionCommand VERSION_COMMAND = new VersionCommand();
+
+    /** Someone command */
+    public static final SomeoneCommand SOMEONE_COMMAND = new SomeoneCommand();
 
     static {
         initializeCommands();
@@ -53,6 +62,8 @@ public class CommandHolder {
             ALL_COMMANDS.put(AVATAR_GET_COMMAND.getData().getName(), AVATAR_GET_COMMAND);
             ALL_COMMANDS.put(BARUSU_COMMAND.getData().getName(), BARUSU_COMMAND);
             ALL_COMMANDS.put(FRGUN_COMMAND.getData().getName(), FRGUN_COMMAND);
+            ALL_COMMANDS.put(VERSION_COMMAND.getData().getName(), VERSION_COMMAND);
+            ALL_COMMANDS.put(SOMEONE_COMMAND.getData().getName(), SOMEONE_COMMAND);
         } else {
             throw new RuntimeException("CommandHolder already initialized!");
         }

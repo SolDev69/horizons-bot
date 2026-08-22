@@ -4,15 +4,18 @@ import dev.solcraft.horizonsmodding.bot.HorizonsMember;
 import dev.solcraft.horizonsmodding.bot.Main;
 import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
+import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import net.dv8tion.jda.api.interactions.commands.build.SlashCommandData;
-
-import java.util.function.Consumer;
 
 public abstract class Command {
     private final SlashCommandData data;
 
-    public Command(SlashCommandData slashCommandData) {
-        this.data = slashCommandData;
+    public Command(String name, String description) {
+        this.data = Commands.slash(name, description);
+    }
+
+    public Command(SlashCommandData data) {
+        this.data = data;
     }
 
     public abstract void execute(SlashCommandInteractionEvent event);

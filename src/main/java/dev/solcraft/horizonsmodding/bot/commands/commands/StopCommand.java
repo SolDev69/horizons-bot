@@ -13,7 +13,7 @@ import static net.dv8tion.jda.api.interactions.commands.build.Commands.slash;
 
 public class StopCommand extends Command {
     public StopCommand() {
-        super(slash("stop", "Shuts the bot down"));
+        super("stop", "Shuts the bot down");
     }
 
     @Override
