@@ -9,13 +9,21 @@ import net.dv8tion.jda.api.Permission;
 import net.dv8tion.jda.api.entities.Activity;
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions;
 import net.dv8tion.jda.api.requests.restaction.CommandListUpdateAction;
-import org.apache.commons.collections4.iterators.ArrayListIterator;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 
 public class Application {
+
+    private boolean running = false;
+
+    public boolean isRunning() {
+        return running;
+    }
+
+    public static final String VERSION = "1.1";
+
+    @Override
+    public String toString() {
+        return "Application { uptime: " + getUpTime() + " jda: " + this.getJda().getStatus() + "}";
+    }
 
     public static class Permissions {
         public static final DefaultMemberPermissions ADMIN_ONLY = DefaultMemberPermissions.enabledFor(Permission.ADMINISTRATOR);
@@ -94,14 +102,7 @@ public class Application {
 
     public void run() {
         CommandListUpdateAction commands = getCommands();
-        // Register your commands to make them visible globally on Discord:
-        //        for (var key : keySet) {
-//            var result = CommandHolder.ALL_COMMANDS.get(key);
-//            getCommands().addCommands(result.getData());
-//        }
-
         CommandHolder.ALL_COMMANDS.values().forEach(command -> commands.addCommands(command.getData()));
-        // Then finally send your commands to discord using the API
         commands.queue();
     }
 }

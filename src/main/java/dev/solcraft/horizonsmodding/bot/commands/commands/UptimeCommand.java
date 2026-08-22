@@ -12,9 +12,32 @@ public class UptimeCommand extends Command {
         super(slash("uptime", "View bot uptime in ms"));
     }
 
+    public static String getUptime() {
+        long uptime_milis = Application.getUpTime();
+
+        long days = uptime_milis / 86400000;
+        uptime_milis %= 86400000;
+
+        long hours = uptime_milis / 3600000;
+        uptime_milis %= 3600000;
+
+        long minutes = uptime_milis / 60000;
+        uptime_milis %= 60000;
+
+        long seconds = uptime_milis / 1000;
+        uptime_milis %= 1000;
+
+        long ms = uptime_milis;
+
+        return "Uptime: " + days + " days " +
+                hours + " hours " +
+                minutes + " minutes " +
+                seconds + " seconds " +
+                ms + " ms";
+    }
+
     @Override
     public void execute(SlashCommandInteractionEvent event) {
-        long uptime_milis = Application.getUpTime();
-        event.reply("Uptime = " + uptime_milis + "ms.").queue();
+        event.reply(getUptime()).queue();
     }
 }

@@ -16,11 +16,18 @@ public class InfoCommand extends Command {
     public InfoCommand() {
         super(slash("info", "Returns bot info"));
     }
-
+    Application thisApplication = Main.getApplication();
     public String getInfo() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Horizons Modding Bot\n");
-        sb.append("Uptime: ").append(Application.getUpTime()).append("ms.\n");
+        sb.append("Horizons Modding Bot v").append(Application.VERSION);
+        if (thisApplication.getDebug())
+            sb.append("-DEVEL");
+        sb.append('\n');
+        sb.append(UptimeCommand.getUptime()).append("\n");
+        sb.append("Debug: ").append(thisApplication.getDebug()).append('\n');
+        if (thisApplication.getDebug()) {
+            sb.append("Debug string: ").append(thisApplication).append('\n');
+        }
         return sb.toString();
     }
 

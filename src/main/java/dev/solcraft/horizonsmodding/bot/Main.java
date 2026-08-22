@@ -1,14 +1,10 @@
 package dev.solcraft.horizonsmodding.bot;
 
-import dev.solcraft.horizonsmodding.bot.commands.utilities.CommandHolder;
-import dev.solcraft.horizonsmodding.bot.listeners.SlashCommandListener;
-import net.dv8tion.jda.api.JDA;
-import net.dv8tion.jda.api.JDABuilder;
-import net.dv8tion.jda.api.OnlineStatus;
-import net.dv8tion.jda.api.entities.Activity;
-import net.dv8tion.jda.api.requests.restaction.CommandListUpdateAction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -20,9 +16,18 @@ import org.slf4j.LoggerFactory;
 public class Main {
 
     /** Logger */
-    public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
+    public static final Logger LOGGER = Logger.getGlobal();
 
     static Application application;
+
+    /**
+     * Gets application if initialized
+     * @return application OR null if not initialized
+     */
+    @Nullable
+    public static Application getApplication() {
+        return application;
+    }
 
     /**
      * Main method
@@ -30,6 +35,7 @@ public class Main {
      */
     public static void main(String[] args) throws InterruptedException {
         application = new Application(args);
+        LOGGER.info("Initializing");
         application.run();
     }
 }
